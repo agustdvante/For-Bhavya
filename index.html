@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bhavya 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: 'Caveat', cursive;
+    background: #fdf2f8;
+}
+
+.container { display: flex; width: 100vw; height: 100vh; position: relative; }
+
+/* --- FLOATING ANIMATIONS (Hearts, Bubbles, Stars) --- */
+.floating-elements { position: fixed; inset: 0; pointer-events: none; z-index: 15; }
+.float-item { position: absolute; bottom: -50px; opacity: 0.6; animation: floatUp linear infinite; }
+@keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-110vh) translateX(50px) rotate(360deg); opacity: 0; }
+}
+
+/* --- SIDEBAR MENU --- */
+.sidebar {
+    width: 330px;
+    background: rgba(235, 215, 255, 0.85); 
+    backdrop-filter: blur(15px);
+    border-right: 4px solid #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 15px;
+    z-index: 25;
+}
+.sidebar h1 { font-size: 45px; color: #7c3aed; margin-bottom: 25px; text-align: center; }
+
+.menu-btn {
+    background: #fff; color: #ec4899; padding: 12px; margin-bottom: 12px;
+    border-radius: 50px; text-align: center; font-size: 24px; cursor: pointer;
+    border: 3px solid #ffb6c1; box-shadow: 0 4px 0 #ffb6c1; transition: 0.2s;
+}
+.menu-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #ffb6c1; }
+
+.sidebar-scrapbook { margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.sidebar-scrapbook h2 { color: #444; font-size: 32px; margin-bottom: 5px; }
+
+.mini-polaroid { 
+    width: 170px; background: white; padding: 8px 8px 25px 8px; 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1); border: 1px solid #ddd; 
+    position: relative; 
+}
+.mini-polaroid img { width: 100%; height: 110px; object-fit: cover; }
+.mini-polaroid span { position: absolute; bottom: 5px; left: 8px; color: #888; font-size: 14px; }
+
+/* --- MAIN ROM-COM VIEW --- */
+.main-view {
+    flex: 1; position: relative;
+    background: url("romcom.png") no-repeat center center;
+    background-size: cover; display: flex; align-items: center; justify-content: center;
+}
+.bubble-container { position: absolute; right: 40px; top: 60px; display: flex; flex-direction: column; gap: 20px; z-index: 30; }
+.speech-bubble {
+    background: white; padding: 20px 30px; border-radius: 30px; color: #444; font-size: 26px;
+    max-width: 350px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.1); animation: bounce 4s infinite ease-in-out;
+}
+.speech-bubble::after { content: ''; position: absolute; bottom: -10px; right: 40px; border-width: 15px 15px 0; border-style: solid; border-color: white transparent; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* --- PURPLE OVERLAY SCREENS (NO WHITE BG) --- */
+.overlay-screen {
+    position: fixed; inset: 0; 
+    background: rgba(124, 58, 237, 0.15); /* Very light purple tint */
+    backdrop-filter: blur(12px); /* Blurs the romcom image behind it */
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 100; display: none; flex-direction: column; align-items: center; padding: 40px; overflow-y: auto;
+}
+
+.scrapbook-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 30px; width: 100%; max-width: 1200px; padding: 20px; }
+.polaroid {
+    background: white; padding: 12px 12px 40px 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: 0.4s; filter: blur(5px); opacity: 0.8; text-align: center;
+}
+.polaroid:hover { filter: blur(0px); opacity: 1; transform: scale(1.08); z-index: 10; }
+.polaroid img { width: 100%; height: 250px; object-fit: cover; margin-bottom: 15px; }
+.caption { font-size: 22px; color: #7c3aed; font-weight: bold; }
+
+.title { font-size: 60px; color: #fff; text-shadow: 2px 2px 10px rgba(124, 58, 237, 0.5); margin-bottom: 25px; }
+.content-box { font-size: 35px; text-align: center; line-height: 1.6; max-width: 850px; color: #fff; text-shadow: 1px 1px 5px rgba(0,0,0,0.3); background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 30px; }
+
+.close-btn { margin-top: 30px; font-size: 32px; cursor: pointer; color: #fff; font-weight: bold; background: #ec4899; padding: 10px 30px; border-radius: 50px; }
+
+/* --- MUSIC HEART --- */
+.music-heart {
+    position: fixed; bottom: 30px; right: 30px; width: 75px; height: 75px; background: #ff4d94;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;
+    font-size: 30px; cursor: pointer; z-index: 200; animation: heartPulse 1.5s infinite;
+    box-shadow: 0 0 20px rgba(255, 77, 148, 0.6);
+}
+@keyframes heartPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+</style>
+</head>
+<body>
+
+<div class="floating-elements" id="floatLayer"></div>
+<audio id="music" src="song.mpeg" loop></audio>
+
+<div class="container">
+    <div class="sidebar">
+        <h1>For Bhavya 💜</h1>
+        <div class="menu-btn" onclick="openScreen('s1')">Main Character Energy</div>
+        <div class="menu-btn" onclick="openScreen('s2')">Scenes I Replay</div>
+        <div class="menu-btn" onclick="openCredits()">Ending Credits 🔒</div>
+        
+        <div class="sidebar-scrapbook">
+            <h2>🌸 Scrapbook 🌸</h2>
+            <div class="mini-polaroid" style="transform: rotate(-5deg);"><img src="8.jpeg"><span>#8</span></div>
+            <div class="mini-polaroid" style="transform: rotate(5deg); margin-top: -10px;"><img src="13.jpeg"><span>#13</span></div>
+        </div>
+    </div>
+
+    <div class="main-view">
+        <div class="bubble-container">
+            <div class="speech-bubble">Some people become important unexpectedly. And somehow... that was you.</div>
+            <div class="speech-bubble" style="animation-delay: 1.5s;">Happy Birthday Bhavya 💜<br>(ofc mein teri sabse favourite hu :P)</div>
+        </div>
+    </div>
+</div>
+
+<div class="overlay-screen" id="s2">
+    <h1 class="title">Scenes I Replay</h1>
+    <div class="scrapbook-grid">
+        <div class="polaroid"><img src="1.jpeg"><div class="caption">Sexyyy Lady!!</div></div>
+        <div class="polaroid"><img src="2.jpeg"><div class="caption">Cute and smol</div></div>
+        <div class="polaroid"><img src="3.jpeg"><div class="caption">Jhakkas 😎</div></div>
+        <div class="polaroid"><img src="4.jpeg"><div class="caption">Golden Hour really suits you</div></div>
+        <div class="polaroid"><img src="5.jpeg"><div class="caption">Vapas cutu si bhavya</div></div>
+        <div class="polaroid"><img src="6.jpeg"><div class="caption">Aur ye vapas wahi jhakkas kapdo mein :P</div></div>
+        <div class="polaroid"><img src="7.jpeg"><div class="caption">Purple really is our colour</div></div>
+        <div class="polaroid"><img src="8.jpeg"><div class="caption">Itni pyaari si pic 🧿</div></div>
+        <div class="polaroid"><img src="9.jpeg"><div class="caption">Ye aur ek pyari si pic 💜</div></div>
+        <div class="polaroid"><img src="10.jpeg"><div class="caption">Meri fav pic hai ye teri</div></div>
+        <div class="polaroid"><img src="12.jpeg"><div class="caption">Aur ye vapas baby bhavya entry leti hui</div></div>
+        <div class="polaroid"><img src="13.jpeg"><div class="caption">Aur ye meri favourite moment 🩵</div></div>
+    </div>
+    <div class="close-btn" onclick="closeScreen()">⬅ Back to Story</div>
+</div>
+
+<div class="overlay-screen" id="s1">
+    <h1 class="title">Things I Love</h1>
+    <div class="content-box">
+        Your clean girl aesthetic looks (the tops were cherry asf)<br>
+        Your hugs 😔<br>
+        You made normal tuition days feel less boring.<br>
+        Those activa days, especially the one where we were drenched due to the rain.<br>
+        And yes, obviously you like me the most.
+    </div>
+    <div class="close-btn" onclick="closeScreen()">⬅ Back</div>
+</div>
+
+<div class="overlay-screen" id="s3">
+    <h1 class="title">Ending Credits</h1>
+    <div class="content-box" style="font-size: 28px;">
+        To the girl I met during my 12th grade sufferings (I mean we did meet earlier than that)<br><br>
+        You made my tuition days much more fun despite all the stress, i miss our small breaks, our activa rides, and woh samne mother dairy ke waha jaake khana khane ke din<br><br>
+        Happy Birthday Bhavya 💜
+    </div>
+    <div class="close-btn" onclick="closeScreen()">⬅ Back</div>
+</div>
+
+<div class="music-heart" onclick="toggleMusic()">🎵</div>
+
+<script>
+    // Floating Hearts & Bubbles
+    const layer = document.getElementById('floatLayer');
+    const items = ['❤️', '💜', '🫧', '✨', '🌸', '🍭'];
+    
+    function createItem() {
+        const div = document.createElement('div');
+        div.className = 'float-item';
+        div.innerHTML = items[Math.floor(Math.random() * items.length)];
+        div.style.left = Math.random() * 100 + 'vw';
+        div.style.fontSize = Math.random() * 20 + 15 + 'px';
+        div.style.animationDuration = Math.random() * 5 + 4 + 's';
+        layer.appendChild(div);
+        setTimeout(() => div.remove(), 9000);
+    }
+    setInterval(createItem, 350);
+
+    const music = document.getElementById('music');
+    let playing = false;
+    function toggleMusic() { 
+        if(!playing) {music.play(); playing=true;} 
+        else {music.pause(); playing=false;} 
+    }
+    
+    function openScreen(id) { document.getElementById(id).style.display = "flex"; }
+    function closeScreen() { document.querySelectorAll('.overlay-screen').forEach(s => s.style.display = "none"); }
+
+    function openCredits() {
+        const pass = prompt("Enter our special code to unlock Ending Credits:");
+        if (pass === "160506") { openScreen('s3'); } else { alert("Wrong code! ❌"); }
+    }
+</script>
+
+</body>
+</html>
